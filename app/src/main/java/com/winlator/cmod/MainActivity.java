@@ -101,6 +101,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
     protected void onResume() {
         super.onResume();
         com.winlator.cmod.stores.StoreSessions.resumeForLibrary();
+        com.winlator.cmod.pocketlator.PocketSession.onMainResume(this); // PocketLator
     }
 
     @Override

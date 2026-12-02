@@ -519,6 +519,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
             winlatorLogcatLogger.start();
             ProcessHelper.addDebugCallback(winlatorLogcatLogger);
         }
+        com.winlator.cmod.pocketlator.PocketSession.start(this, container, shortcut); // PocketLator
 
         graphicsDriver = container.getGraphicsDriver();
         String graphicsDriverConfig = container.getGraphicsDriverConfig();
@@ -965,6 +966,9 @@ public class XServerDisplayActivity extends AppCompatActivity {
 
     public void exitSteamLaunchFailure() { exit(); }
 
+    /** PocketLator: lets the in-game quick menu close the game. */
+    public void pocketExit() { com.winlator.cmod.pocketlator.PocketSession.onExitRequested(); exit(); }
+
     private void exit() {
         if (!exiting.compareAndSet(false, true)) return;
         saveSidebarGraphicsState();
@@ -1339,8 +1343,12 @@ public class XServerDisplayActivity extends AppCompatActivity {
 
         if (exiting.get()) return;
         com.winlator.cmod.steam.SteamLaunch.apply(this, shortcut, envVars);
+        com.winlator.cmod.pocketlator.PocketSession.applyEnv(this, shortcut, container, envVars); // PocketLator
         guestProgramLauncherComponent.setEnvVars(envVars);
-        guestProgramLauncherComponent.setTerminationCallback((status) -> runOnUiThread(this::exit));
+        guestProgramLauncherComponent.setTerminationCallback((status) -> {
+            com.winlator.cmod.pocketlator.PocketSession.onGuestExit(status != null ? status : 0); // PocketLator
+            runOnUiThread(this::exit);
+        });
 
         environment.addComponent(guestProgramLauncherComponent);
 
@@ -3356,6 +3364,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
 
     @Override
     public boolean dispatchGenericMotionEvent(MotionEvent event) {
+        if (com.winlator.cmod.pocketlator.PocketSession.dispatchMotion(this, event)) return true; // PocketLator
         boolean handledByWinHandler = false;
         boolean handledByTouchpadView = false;
 
@@ -3393,6 +3402,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
+        if (com.winlator.cmod.pocketlator.PocketSession.dispatchKey(this, event)) return true; // PocketLator
         if (isSidebarKey(event)) {
             if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0)
                 onBackPressed();

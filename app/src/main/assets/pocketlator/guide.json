@@ -1,0 +1,261 @@
+{
+  "_comment": "In-app how-to guide. Each topic has a title and steps (de/en). Extend freely.",
+  "topics": [
+    {
+      "id": "start",
+      "title": {"de": "Erste Schritte: vom Spiel zur Kachel", "en": "Getting started: from game to tile"},
+      "steps": {
+        "de": [
+          "Ein Windows-Spiel braucht einen 'Container' – das ist ein eigener kleiner Windows-PC (Wine) mit Einstellungen. Lege unter 'Container' einen neuen an. Für den Anfang: Typ x86_64 (Box64) oder Arm64EC (FEX), siehe Thema 'Welcher Container-Typ?'.",
+          "Kopiere das Spiel (den ganzen Ordner, nicht nur die .exe) auf den RP6, z. B. nach 'Download/Games'. Im Container ist 'Download' als Laufwerk D: verfügbar.",
+          "Starte den Container. Öffne im Wine-Startmenü bzw. Dateimanager den Spielordner und starte die .exe einmal. Bei Installern (setup.exe) zuerst installieren.",
+          "Lege für die .exe eine Verknüpfung an (im Dateimanager lange drücken → Verknüpfung erstellen). Sie erscheint dann in der Bibliothek als Spiel.",
+          "In der Bibliothek das Spiel öffnen. 'Konfigurieren' = Ludashi-Einstellungen des Spiels, 'Optimieren' = PocketLator (Tweaks, Profile, Auto-Tuner).",
+          "Tipp: Beim ersten Start eines Spiels werden Shader übersetzt – die ersten Minuten ruckeln oft. Das wird beim zweiten Start besser."
+        ],
+        "en": [
+          "A Windows game needs a 'container' – a small Windows PC of its own (Wine) with settings. Create one under 'Containers'. To start: type x86_64 (Box64) or Arm64EC (FEX), see 'Which container type?'.",
+          "Copy the game (the whole folder, not only the .exe) to the RP6, e.g. to 'Download/Games'. Inside the container 'Download' is drive D:.",
+          "Start the container. Open the game folder in the Wine start menu or file manager and run the .exe once. Run installers (setup.exe) first.",
+          "Create a shortcut for the .exe (long press in the file manager → create shortcut). It then shows up in the library as a game.",
+          "Open the game in the library. 'Configure' = Ludashi game settings, 'Optimise' = PocketLator (tweaks, profiles, auto-tuner).",
+          "Tip: on the first start shaders are compiled – the first minutes often stutter. It gets better on the second start."
+        ]
+      }
+    },
+    {
+      "id": "container",
+      "title": {"de": "Welcher Container-Typ?", "en": "Which container type?"},
+      "steps": {
+        "de": [
+          "x86_64 (Box64): klassischer Weg. Das ganze Windows-Programm wird von x86 auf ARM übersetzt. Sehr kompatibel, gut für ältere und 32-Bit-Spiele.",
+          "Arm64EC (FEX): neuerer Weg. Wine selbst läuft nativ auf ARM, nur das Spiel wird übersetzt. Oft deutlich schneller bei modernen 64-Bit-Spielen.",
+          "Faustregel: Neues 64-Bit-Spiel → zuerst Arm64EC probieren. Altes Spiel oder Probleme → x86_64.",
+          "Du kannst beide Container-Typen gleichzeitig haben und ein Spiel in jedem ausprobieren."
+        ],
+        "en": [
+          "x86_64 (Box64): the classic way. The whole Windows program is translated from x86 to ARM. Very compatible, good for older and 32-bit games.",
+          "Arm64EC (FEX): the newer way. Wine itself runs natively on ARM, only the game is translated. Often much faster for modern 64-bit games.",
+          "Rule of thumb: new 64-bit game → try Arm64EC first. Old game or problems → x86_64.",
+          "You can have both container types at the same time and try a game in each."
+        ]
+      }
+    },
+    {
+      "id": "controls",
+      "title": {"de": "Steuerung mit dem RP6", "en": "Controls on the RP6"},
+      "steps": {
+        "de": [
+          "Der eingebaute Controller wird als Xbox-Controller an das Spiel gemeldet – die meisten Spiele funktionieren sofort.",
+          "Select + Start (änderbar) öffnet das PocketLator-Schnellmenü: FPS-Limit, Cursor-Empfindlichkeit, Info-Leiste und den Auto-Tuner. Bedienung: Steuerkreuz, A = auswählen, B = schließen, L1/R1 = Reiter wechseln.",
+          "Die Zurück-Taste öffnet das Ludashi-Seitenmenü (Grafik, HUD, Eingabe, Spiel beenden).",
+          "Spiele ohne Controller-Unterstützung: Im Seitenmenü ein Steuerungsprofil wählen, das Tasten und 'Stick als Maus' belegt.",
+          "Maus per Stick zu schnell oder zu langsam? Schnellmenü → Cursor. Deadzone gegen Wackeln, Beschleunigung für feinere Kontrolle, Präzisionstaste (z. B. R3) für langsames Zielen.",
+          "Touch: Der Bildschirm funktioniert als Touchpad (Wischen bewegt den Cursor, Tippen klickt)."
+        ],
+        "en": [
+          "The built-in controller is reported to the game as an Xbox controller – most games just work.",
+          "Select + Start (configurable) opens the PocketLator quick menu: FPS limit, cursor sensitivity, info bar and the auto-tuner. Use: D-pad, A = select, B = close, L1/R1 = switch tabs.",
+          "The Back button opens the Ludashi side menu (graphics, HUD, input, exit game).",
+          "Games without controller support: pick a controls profile in the side menu that maps buttons and 'stick as mouse'.",
+          "Stick mouse too fast or slow? Quick menu → cursor. Deadzone against drift, acceleration for finer control, precision button (e.g. R3) for slow aiming.",
+          "Touch: the screen works as a touchpad (swipe moves the cursor, tap clicks)."
+        ]
+      }
+    },
+    {
+      "id": "graphics",
+      "title": {"de": "Grafik verstehen: Treiber, DXVK, VKD3D", "en": "Understanding graphics: driver, DXVK, VKD3D"},
+      "steps": {
+        "de": [
+          "Spiele sprechen DirectX (Windows). Android spricht Vulkan. Dazwischen übersetzen Wrapper:",
+          "DXVK: übersetzt DirectX 8, 9, 10 und 11 nach Vulkan. Version 2.x ist meist schneller, 1.10.3 manchmal kompatibler.",
+          "VKD3D-Proton: übersetzt DirectX 12 nach Vulkan.",
+          "WineD3D: übersetzt nach OpenGL – langsamer, aber manchmal die Rettung für sehr alte Spiele.",
+          "Grafiktreiber: 'Turnip' ist ein offener Treiber für Adreno-GPUs und für den RP6 (Adreno 740) meist die beste Wahl. 'System' ist der Qualcomm-Treiber – manchmal stabiler bei bestimmten Spielen.",
+          "Welche DirectX-Version ein Spiel nutzt, zeigt dir der Auto-Tuner unter 'Analyse'."
+        ],
+        "en": [
+          "Games speak DirectX (Windows). Android speaks Vulkan. Wrappers translate in between:",
+          "DXVK: translates DirectX 8, 9, 10 and 11 to Vulkan. Version 2.x is usually faster, 1.10.3 sometimes more compatible.",
+          "VKD3D-Proton: translates DirectX 12 to Vulkan.",
+          "WineD3D: translates to OpenGL – slower, but sometimes the fix for very old games.",
+          "Graphics driver: 'Turnip' is an open driver for Adreno GPUs and usually the best choice for the RP6 (Adreno 740). 'System' is the Qualcomm driver – sometimes more stable for certain games.",
+          "The auto-tuner shows which DirectX version a game uses under 'Analysis'."
+        ]
+      }
+    },
+    {
+      "id": "notrunning",
+      "title": {"de": "Spiel startet nicht oder stürzt ab – was tun?", "en": "Game does not start or crashes – what to do?"},
+      "steps": {
+        "de": [
+          "Nach einem Absturz zeigt PocketLator einen Fehlerbericht mit Hinweisen. Lies zuerst die Vorschläge dort.",
+          "Bewährte Reihenfolge: 1) anderen Grafiktreiber (Turnip ↔ System), 2) andere DXVK/VKD3D-Version, 3) sichereres Box64/FEX-Preset (Stabilität/Kompatibilität), 4) anderen Container-Typ.",
+          "Fehlende Windows-Bausteine: im Container 'Win-Komponenten' (DirectX, vcrun) aktivieren oder den Ordner '_CommonRedist'/'Redist' des Spiels installieren. .NET-Spiele brauchen 'Wine Mono' (Startmenü → System Tools).",
+          "Schwarzer Bildschirm, aber Ton? → anderen Treiber/DXVK probieren, Auflösung auf 1280×720 stellen.",
+          "Der Auto-Tuner kann Treiber, DXVK-Version und Presets automatisch durchprobieren und schließt Kandidaten mit Absturz aus.",
+          "Für genaue Fehlersuche: Ludashi-Einstellungen → Logs aktivieren, Spiel starten, Log ansehen."
+        ],
+        "en": [
+          "After a crash PocketLator shows a report with hints. Read the suggestions there first.",
+          "Proven order: 1) another graphics driver (Turnip ↔ System), 2) another DXVK/VKD3D version, 3) a safer Box64/FEX preset (stability/compatibility), 4) the other container type.",
+          "Missing Windows parts: enable 'Win components' (DirectX, vcrun) in the container or install the game's '_CommonRedist'/'Redist' folder. .NET games need 'Wine Mono' (start menu → System Tools).",
+          "Black screen but sound? → try another driver/DXVK, set the resolution to 1280×720.",
+          "The auto-tuner can try drivers, DXVK versions and presets automatically and excludes crashing candidates.",
+          "For detailed debugging: Ludashi settings → enable logs, start the game, read the log."
+        ]
+      }
+    },
+    {
+      "id": "performance",
+      "title": {"de": "Mehr Leistung auf dem RP6", "en": "More performance on the RP6"},
+      "steps": {
+        "de": [
+          "Auflösung: 1280×720 ist der beste Kompromiss (1,5× auf dem 1080p-Display). 960×540 skaliert exakt 2× und ist am schnellsten.",
+          "FPS-Limit: Der Bildschirm hat 120 Hz. 30, 40, 60 und 120 FPS teilen sich sauber auf – 40 FPS ist ein toller Mittelweg zwischen flüssig und sparsam.",
+          "Das RP6-Preset legt Wine auf die 5 schnellen CPU-Kerne (3–7) und nutzt Turnip. Anwenden unter PocketLator-Einstellungen.",
+          "Tweak 'Turnip-Rendermodus: gmem' bringt auf dem Adreno 740 oft einige FPS mehr. Bei Grafikfehlern zurück auf 'sysmem'.",
+          "Box64-Preset 'Performance' bzw. FEX 'Performance' sind schneller, aber riskanter. Der Auto-Tuner testet das für dich.",
+          "Lüfter: Im Retroid-Schnellmenü den Leistungsmodus/Lüfter auf hoch stellen verhindert Drosselung bei langen Sessions."
+        ],
+        "en": [
+          "Resolution: 1280×720 is the best compromise (1.5× on the 1080p display). 960×540 scales exactly 2× and is the fastest.",
+          "FPS limit: the screen runs at 120 Hz. 30, 40, 60 and 120 FPS divide evenly – 40 FPS is a great middle ground between smooth and efficient.",
+          "The RP6 preset puts Wine on the 5 fast CPU cores (3–7) and uses Turnip. Apply it in PocketLator settings.",
+          "The tweak 'Turnip render mode: gmem' often gives a few extra FPS on Adreno 740. Switch back to 'sysmem' on glitches.",
+          "Box64 'Performance' or FEX 'Performance' presets are faster but riskier. The auto-tuner tests that for you.",
+          "Fan: setting the performance mode/fan to high in the Retroid quick settings prevents throttling in long sessions."
+        ]
+      }
+    },
+    {
+      "id": "tuner",
+      "title": {"de": "Auto-Tuner Schritt für Schritt", "en": "Auto-tuner step by step"},
+      "steps": {
+        "de": [
+          "Spiel in der Bibliothek öffnen → 'Optimieren' → Reiter 'Auto-Tuner'.",
+          "Oben siehst du die Analyse (32/64 Bit, DirectX-Version, Engine) und Tipps. 'Startprofil anwenden' übernimmt sinnvolle Grundwerte ohne Testlauf.",
+          "Ziel wählen: 'Maximale FPS', 'Stabile Ziel-FPS' (z. B. 40, mit möglichst wenig Akkuverbrauch) oder 'Beste Optik bei mindestens X FPS'. Die Anzeige zeigt, wie viele Testläufe anstehen.",
+          "'Auto-Tuner starten': Das Spiel startet mit dem ersten Kandidaten. Geh ins eigentliche Spielgeschehen (nicht im Menü messen!).",
+          "Select + Start drücken → 'Messung starten'. Spiele normal weiter, bis die Messung (Standard 60 s) fertig ist.",
+          "Danach fragt PocketLator: 'Grafik in Ordnung?' – Ja / Kleine Fehler / Kaputt. Kaputt oder Absturz schließt den Kandidaten aus.",
+          "'Spiel beenden und weiter' – PocketLator startet automatisch den nächsten Kandidaten (5 s Countdown, abbrechbar).",
+          "Zum Schluss siehst du die Ergebnistabelle und die Empfehlung. 'Übernehmen' speichert sie im Spiel und als Profil. 'Verwerfen' stellt alles wieder her.",
+          "Jederzeit abbrechen oder später fortsetzen: Der Fortschritt bleibt gespeichert. Nach Treiber- oder App-Updates einfach erneut testen – der Verlauf bleibt erhalten."
+        ],
+        "en": [
+          "Open the game in the library → 'Optimise' → tab 'Auto-tuner'.",
+          "At the top you see the analysis (32/64-bit, DirectX version, engine) and tips. 'Apply start profile' sets sensible defaults without a test run.",
+          "Pick a goal: 'Maximum FPS', 'Stable target FPS' (e.g. 40, with as little battery use as possible) or 'Best looks with at least X FPS'. The plan shows how many test runs are needed.",
+          "'Start auto-tuner': the game starts with the first candidate. Go to actual gameplay (do not measure in menus!).",
+          "Press Select + Start → 'Start measurement'. Keep playing normally until the measurement (default 60 s) is done.",
+          "Then PocketLator asks: 'Graphics OK?' – Yes / Minor glitches / Broken. Broken or a crash excludes the candidate.",
+          "'Exit game and continue' – PocketLator starts the next candidate automatically (5 s countdown, can be stopped).",
+          "At the end you see the results table and the recommendation. 'Apply' stores it in the game and as a profile. 'Discard' restores everything.",
+          "Stop any time or continue later: progress is saved. After driver or app updates just test again – the history is kept."
+        ]
+      }
+    },
+    {
+      "id": "profiles",
+      "title": {"de": "Profile und Tweaks", "en": "Profiles and tweaks"},
+      "steps": {
+        "de": [
+          "Jedes Spiel speichert seine Einstellungen selbst (Treiber, DXVK, Box64/FEX, Auflösung, Umgebungsvariablen …).",
+          "Profile sind gespeicherte Stände davon: 'Optimieren' → 'Profile' → 'Aktuelle Einstellungen speichern'. So kannst du gefahrlos experimentieren und zurückspringen.",
+          "Profile lassen sich duplizieren, umbenennen, als Datei exportieren/importieren und vergleichen (Unterschiede werden hervorgehoben).",
+          "Tweaks sind fertige Schalter mit Erklärung (Leistung, Kompatibilität, Grafik, Debug). Sie wirken beim nächsten Spielstart.",
+          "Experte: eigene Umgebungsvariablen mit Vorschlagsliste. Nur nutzen, wenn du weißt, was die Variable macht.",
+          "'Auf Container-Standard zurücksetzen' macht das Spiel wieder wie neu – vorher wird automatisch ein Sicherungsprofil angelegt."
+        ],
+        "en": [
+          "Each game stores its own settings (driver, DXVK, Box64/FEX, resolution, environment variables …).",
+          "Profiles are saved snapshots of them: 'Optimise' → 'Profiles' → 'Save current settings'. This way you can experiment safely and go back.",
+          "Profiles can be duplicated, renamed, exported/imported as a file and compared (differences are highlighted).",
+          "Tweaks are ready-made switches with explanations (performance, compatibility, graphics, debug). They apply on the next game start.",
+          "Expert: your own environment variables with a suggestion list. Only use it if you know what the variable does.",
+          "'Reset to container defaults' makes the game like new again – a safety profile is created automatically first."
+        ]
+      }
+    },
+    {
+      "id": "components",
+      "title": {"de": "Neue Treiber und Komponenten laden", "en": "Getting new drivers and components"},
+      "steps": {
+        "de": [
+          "Ludashi kann neue Versionen von Box64, FEX, DXVK, VKD3D und Turnip-Treibern herunterladen: Einstellungen → Komponenten.",
+          "Neue Turnip-Treiber (z. B. von K11MCH1/AdrenoToolsDrivers) als .zip unter Grafiktreiber installieren.",
+          "Nach der Installation sind sie in den Spiel- und Container-Einstellungen auswählbar – und der Auto-Tuner nimmt installierte Treiber/DXVK-Versionen automatisch mit in den Test.",
+          "Ändere immer nur eine Sache auf einmal, dann weißt du, was geholfen hat."
+        ],
+        "en": [
+          "Ludashi can download new versions of Box64, FEX, DXVK, VKD3D and Turnip drivers: Settings → Components.",
+          "Install new Turnip drivers (e.g. from K11MCH1/AdrenoToolsDrivers) as .zip under graphics drivers.",
+          "After installing they can be selected in game and container settings – and the auto-tuner automatically includes installed drivers/DXVK versions in its tests.",
+          "Change one thing at a time, so you know what helped."
+        ]
+      }
+    },
+    {
+      "id": "battery",
+      "title": {"de": "Akku sparen", "en": "Saving battery"},
+      "steps": {
+        "de": [
+          "FPS-Limit setzen (30 oder 40) – der größte Hebel. Schnellmenü → FPS-Limit.",
+          "Auflösung senken (1280×720 oder 960×540).",
+          "Auto-Tuner mit Ziel 'Stabile Ziel-FPS' wählt die sparsamste Einstellung, die dein Ziel hält (misst die Leistungsaufnahme, wenn nicht geladen wird).",
+          "Info-Leiste (Schnellmenü) zeigt Watt, Temperatur und Akku live."
+        ],
+        "en": [
+          "Set an FPS limit (30 or 40) – the biggest lever. Quick menu → FPS limit.",
+          "Lower the resolution (1280×720 or 960×540).",
+          "The auto-tuner goal 'Stable target FPS' picks the most efficient setting that holds your target (measures power draw while not charging).",
+          "The info bar (quick menu) shows watts, temperature and battery live."
+        ]
+      }
+    },
+    {
+      "id": "backup",
+      "title": {"de": "Sichern und Wiederherstellen", "en": "Backup and restore"},
+      "steps": {
+        "de": [
+          "Container und Spiele: Ludashi-Einstellungen → Speicher/Backup.",
+          "PocketLator-Daten (Profile, Auto-Tuner-Verlauf, PocketLator-Einstellungen): PocketLator-Einstellungen → Sichern.",
+          "Spielstände: In der Spielansicht 'Spielstände' – Ludashi kann sie automatisch sichern."
+        ],
+        "en": [
+          "Containers and games: Ludashi settings → Storage/Backup.",
+          "PocketLator data (profiles, auto-tuner history, PocketLator settings): PocketLator settings → Backup.",
+          "Save games: 'Saves' in the game view – Ludashi can back them up automatically."
+        ]
+      }
+    },
+    {
+      "id": "glossary",
+      "title": {"de": "Begriffe kurz erklärt", "en": "Glossary"},
+      "steps": {
+        "de": [
+          "Wine / Proton: lässt Windows-Programme ohne Windows laufen. Proton ist Valves angepasste Wine-Version für Spiele.",
+          "Box64 / FEX: übersetzen x86-Prozessorbefehle (PC) in ARM-Befehle (RP6).",
+          "Preset: fertiger Satz Einstellungen für Box64/FEX – von 'Stabilität' (sicher, langsamer) bis 'Performance' (schnell, riskanter).",
+          "DXVK / VKD3D: übersetzen DirectX nach Vulkan.",
+          "Turnip: offener Vulkan-Treiber für Adreno-GPUs (Mesa).",
+          "Container: ein eigenes 'Windows' mit eigenen Einstellungen. Verknüpfung/Shortcut: ein Spiel darin.",
+          "Umgebungsvariable: ein Schalter, den Programme beim Start lesen (z. B. TU_DEBUG=gmem).",
+          "1 %-Low: die FPS in den schlechtesten Momenten – zeigt Ruckler besser als der Durchschnitt."
+        ],
+        "en": [
+          "Wine / Proton: runs Windows programs without Windows. Proton is Valve's game-tuned Wine.",
+          "Box64 / FEX: translate x86 CPU instructions (PC) into ARM instructions (RP6).",
+          "Preset: a ready set of Box64/FEX settings – from 'stability' (safe, slower) to 'performance' (fast, riskier).",
+          "DXVK / VKD3D: translate DirectX to Vulkan.",
+          "Turnip: open Vulkan driver for Adreno GPUs (Mesa).",
+          "Container: a Windows of its own with its own settings. Shortcut: a game inside it.",
+          "Environment variable: a switch programs read at start (e.g. TU_DEBUG=gmem).",
+          "1 % low: the FPS in the worst moments – shows stutter better than the average."
+        ]
+      }
+    }
+  ]
+}

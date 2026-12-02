@@ -469,18 +469,20 @@ public class InputControlsView extends View {
         WinHandler winHandler = xServer.getWinHandler();
         {
             final float cursorSpeed = profile.getCursorSpeed();
+            com.winlator.cmod.pocketlator.CursorTuning.resetRemainders();
             mouseMoveTimer = new Timer();
             mouseMoveTimer.schedule(new TimerTask() {
                 @Override
                 public void run() {
                     if (mouseMoveOffset.x != 0 || mouseMoveOffset.y != 0) {// Only move if there's an offset
+                        // PocketLator: deadzone, response curve, X/Y and precision mode.
+                        int[] step = com.winlator.cmod.pocketlator.CursorTuning.stickStep(
+                                mouseMoveOffset.x, mouseMoveOffset.y, cursorSpeed);
+                        if (step[0] == 0 && step[1] == 0) return;
                         if (xServer.isRelativeMouseMovement())
-                            winHandler.mouseEvent(MouseEventFlags.MOVE, (int) (mouseMoveOffset.x * cursorSpeed * 10), (int) (mouseMoveOffset.y * cursorSpeed * 10), 0);
+                            winHandler.mouseEvent(MouseEventFlags.MOVE, step[0], step[1], 0);
                         else
-                            xServer.injectPointerMoveDelta(
-                                (int) (mouseMoveOffset.x * cursorSpeed * 10),
-                                (int) (mouseMoveOffset.y * cursorSpeed * 10)
-                            );
+                            xServer.injectPointerMoveDelta(step[0], step[1]);
                     }
                 }
             }, 0, 1000 / 60); // 60 FPS

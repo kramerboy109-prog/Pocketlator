@@ -36,6 +36,8 @@ import androidx.compose.material.icons.outlined.Dns
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.FolderOpen
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.SportsEsports
+import androidx.compose.material.icons.outlined.MenuBook
 import androidx.compose.material.icons.outlined.KeyboardArrowDown
 import androidx.compose.material.icons.outlined.Memory
 import androidx.compose.material.icons.outlined.MoreVert
@@ -367,6 +369,17 @@ private fun SettingsScreen(model: SettingsModel, callbacks: SettingsCallbacks) {
             item("storage") {
                 NavigationRow(Icons.Outlined.Storage, uiStr(R.string.storage_title), null) {
                     storage.launch(Intent(context, com.winlator.cmod.storage.StorageActivity::class.java))
+                }
+            }
+            // PocketLator entries
+            item("pocketlator") {
+                NavigationRow(Icons.Outlined.SportsEsports, "PocketLator", uiStr(R.string.pl_settings_entry_sub)) {
+                    context.startActivity(Intent(context, com.winlator.cmod.pocketlator.ui.PocketSettingsActivity::class.java))
+                }
+            }
+            item("pocketlator-guide") {
+                NavigationRow(Icons.Outlined.MenuBook, uiStr(R.string.pl_guide_title), uiStr(R.string.pl_guide_entry_sub)) {
+                    context.startActivity(Intent(context, com.winlator.cmod.pocketlator.ui.PocketGuideActivity::class.java))
                 }
             }
             item("labs") {

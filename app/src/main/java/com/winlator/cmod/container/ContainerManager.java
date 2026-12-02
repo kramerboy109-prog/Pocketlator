@@ -114,6 +114,7 @@ public class ContainerManager {
         final Handler handler = new Handler();
         Executors.newSingleThreadExecutor().execute(() -> {
             final Container container = createContainer(data, contentsManager);
+            com.winlator.cmod.pocketlator.DevicePreset.onContainerCreated(context, container); // PocketLator
             handler.post(() -> callback.call(container));
         });
     }

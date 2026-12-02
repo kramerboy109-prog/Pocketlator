@@ -1,0 +1,281 @@
+{
+  "_comment": "PocketLator tweak catalog. Each tweak is shown per game in 'Optimieren > Tweaks'. Types: toggle, choice. Modes per action: set (replace variable), list (comma list, merged with existing value; 'exclusive' tokens are removed first), dxvkconf (appended to DXVK_CONFIG). An empty choice value means 'not set' (container/default behaviour). You may add entries; unknown fields are ignored.",
+  "version": 1,
+  "tweaks": [
+    {
+      "id": "present_mode", "group": "performance", "type": "choice",
+      "title": {"de": "Präsentationsmodus (VSync)", "en": "Present mode (VSync)"},
+      "help": {"de": "Wie fertige Bilder an den Bildschirm gehen. mailbox: kein Tearing, niedrige Latenz (Standard). fifo: klassisches VSync, gleichmäßiger, etwas mehr Latenz – gut zusammen mit 30/40/60-FPS-Limit. immediate: kein VSync, maximale FPS, Tearing möglich.", "en": "How finished frames reach the screen. mailbox: no tearing, low latency (default). fifo: classic VSync, smoother, a bit more latency – good with a 30/40/60 FPS limit. immediate: no VSync, maximum FPS, may tear."},
+      "options": [
+        {"value": "", "label": {"de": "Container-Einstellung", "en": "Container setting"}},
+        {"value": "mailbox", "label": {"de": "mailbox", "en": "mailbox"}, "set": {"MESA_VK_WSI_PRESENT_MODE": "mailbox"}},
+        {"value": "fifo", "label": {"de": "fifo (VSync)", "en": "fifo (VSync)"}, "set": {"MESA_VK_WSI_PRESENT_MODE": "fifo"}},
+        {"value": "immediate", "label": {"de": "immediate (kein VSync)", "en": "immediate (no VSync)"}, "set": {"MESA_VK_WSI_PRESENT_MODE": "immediate"}}
+      ]
+    },
+    {
+      "id": "tu_render", "group": "performance", "type": "choice",
+      "title": {"de": "Turnip-Rendermodus", "en": "Turnip render mode"},
+      "help": {"de": "Adreno-GPUs rendern normalerweise in schnellen Kachelspeicher (GMEM). Ludashi erzwingt standardmäßig 'sysmem' (kompatibler). Auf dem Adreno 740 ist 'gmem' oft schneller – bei Grafikfehlern zurück auf 'sysmem'.", "en": "Adreno GPUs normally render into fast tile memory (GMEM). Ludashi forces 'sysmem' by default (more compatible). On Adreno 740 'gmem' is often faster – switch back to 'sysmem' on glitches."},
+      "options": [
+        {"value": "", "label": {"de": "Container-Einstellung", "en": "Container setting"}},
+        {"value": "sysmem", "label": {"de": "sysmem (kompatibel)", "en": "sysmem (compatible)"}, "list": {"TU_DEBUG": "sysmem"}, "exclusive": {"TU_DEBUG": ["sysmem", "gmem"]}},
+        {"value": "gmem", "label": {"de": "gmem (schnell)", "en": "gmem (fast)"}, "list": {"TU_DEBUG": "gmem"}, "exclusive": {"TU_DEBUG": ["sysmem", "gmem"]}},
+        {"value": "auto", "label": {"de": "Treiber entscheidet", "en": "Driver decides"}, "list": {"TU_DEBUG": ""}, "exclusive": {"TU_DEBUG": ["sysmem", "gmem"]}}
+      ]
+    },
+    {
+      "id": "dxvk_latency", "group": "performance", "type": "choice",
+      "title": {"de": "DXVK Bild-Latenz", "en": "DXVK frame latency"},
+      "help": {"de": "Wie viele Bilder die CPU vorausrechnen darf (D3D9–D3D11). 1 = geringste Eingabeverzögerung, 3 = flüssiger bei schwankender Last.", "en": "How many frames the CPU may queue ahead (D3D9–D3D11). 1 = lowest input lag, 3 = smoother under varying load."},
+      "options": [
+        {"value": "", "label": {"de": "Standard", "en": "Default"}},
+        {"value": "1", "label": {"de": "1", "en": "1"}, "dxvkconf": {"dxgi.maxFrameLatency": "1", "d3d9.maxFrameLatency": "1"}},
+        {"value": "2", "label": {"de": "2", "en": "2"}, "dxvkconf": {"dxgi.maxFrameLatency": "2", "d3d9.maxFrameLatency": "2"}},
+        {"value": "3", "label": {"de": "3", "en": "3"}, "dxvkconf": {"dxgi.maxFrameLatency": "3", "d3d9.maxFrameLatency": "3"}}
+      ]
+    },
+    {
+      "id": "dxvk_vsync", "group": "performance", "type": "choice",
+      "title": {"de": "DXVK VSync erzwingen", "en": "Force DXVK VSync"},
+      "help": {"de": "Überschreibt die VSync-Einstellung des Spiels. 'Aus' hilft, wenn ein Spiel sich selbst auf 30 FPS begrenzt.", "en": "Overrides the game's VSync setting. 'Off' helps when a game caps itself at 30 FPS."},
+      "options": [
+        {"value": "", "label": {"de": "Spiel entscheidet", "en": "Game decides"}},
+        {"value": "0", "label": {"de": "Aus", "en": "Off"}, "dxvkconf": {"dxgi.syncInterval": "0", "d3d9.presentInterval": "0"}},
+        {"value": "1", "label": {"de": "An", "en": "On"}, "dxvkconf": {"dxgi.syncInterval": "1", "d3d9.presentInterval": "1"}}
+      ]
+    },
+    {
+      "id": "dxvk_threads", "group": "performance", "type": "choice",
+      "title": {"de": "DXVK Shader-Compiler-Threads", "en": "DXVK shader compiler threads"},
+      "help": {"de": "Threads zum Übersetzen von Shadern. Weniger Threads lassen mehr CPU fürs Spiel übrig (weniger Ruckler im Spiel, längere Ladezeiten). Der RP6 hat 5 schnelle Kerne.", "en": "Threads used to compile shaders. Fewer threads leave more CPU for the game (less stutter in game, longer loading). The RP6 has 5 fast cores."},
+      "options": [
+        {"value": "", "label": {"de": "Automatisch", "en": "Automatic"}},
+        {"value": "2", "label": {"de": "2", "en": "2"}, "dxvkconf": {"dxvk.numCompilerThreads": "2"}},
+        {"value": "3", "label": {"de": "3", "en": "3"}, "dxvkconf": {"dxvk.numCompilerThreads": "3"}},
+        {"value": "4", "label": {"de": "4", "en": "4"}, "dxvkconf": {"dxvk.numCompilerThreads": "4"}}
+      ]
+    },
+    {
+      "id": "dxvk_gpl", "group": "performance", "type": "choice",
+      "title": {"de": "DXVK Graphics Pipeline Library", "en": "DXVK graphics pipeline library"},
+      "help": {"de": "DXVK 2.x: kompiliert Shader schneller vor und vermeidet so Ruckler. Bei Abstürzen oder Grafikfehlern mit manchen Treibern 'Aus' probieren.", "en": "DXVK 2.x: precompiles shaders faster to avoid stutter. Try 'Off' if some drivers crash or glitch."},
+      "options": [
+        {"value": "", "label": {"de": "Automatisch", "en": "Automatic"}},
+        {"value": "False", "label": {"de": "Aus", "en": "Off"}, "dxvkconf": {"dxvk.enableGraphicsPipelineLibrary": "False"}},
+        {"value": "True", "label": {"de": "An", "en": "On"}, "dxvkconf": {"dxvk.enableGraphicsPipelineLibrary": "True"}}
+      ]
+    },
+    {
+      "id": "d3d11_relaxed", "group": "performance", "type": "toggle",
+      "title": {"de": "D3D11 lockere Barrieren", "en": "D3D11 relaxed barriers"},
+      "help": {"de": "Spart GPU-Synchronisation in D3D11-Spielen (oft Unreal Engine 4). Mehr FPS möglich, kann aber flackernde Schatten verursachen.", "en": "Skips some GPU synchronisation in D3D11 games (often Unreal Engine 4). Can raise FPS but may cause flickering shadows."},
+      "on": {"dxvkconf": {"d3d11.relaxedBarriers": "True"}}
+    },
+    {
+      "id": "shader_cache", "group": "performance", "type": "choice",
+      "title": {"de": "Mesa-Shader-Cache-Größe", "en": "Mesa shader cache size"},
+      "help": {"de": "Wie viel Platz kompilierte Shader belegen dürfen. Größer = weniger Ruckler bei großen Spielen nach dem ersten Durchlauf.", "en": "How much space compiled shaders may use. Bigger = less stutter in big games after the first run."},
+      "options": [
+        {"value": "", "label": {"de": "Container-Einstellung", "en": "Container setting"}},
+        {"value": "1G", "label": {"de": "1 GB", "en": "1 GB"}, "set": {"MESA_SHADER_CACHE_MAX_SIZE": "1G", "MESA_SHADER_CACHE_DISABLE": "false"}},
+        {"value": "2G", "label": {"de": "2 GB", "en": "2 GB"}, "set": {"MESA_SHADER_CACHE_MAX_SIZE": "2G", "MESA_SHADER_CACHE_DISABLE": "false"}}
+      ]
+    },
+    {
+      "id": "box64_bigblock", "group": "performance", "type": "choice", "arch": "x86_64",
+      "title": {"de": "Box64 Blockgröße (BIGBLOCK)", "en": "Box64 block size (BIGBLOCK)"},
+      "help": {"de": "Nur x86_64-Container. Größere übersetzte Blöcke = schneller, aber manche Spiele stürzen ab. Überschreibt das Box64-Preset nur für diesen Wert.", "en": "x86_64 containers only. Larger translated blocks = faster, but some games crash. Overrides only this value of the Box64 preset."},
+      "options": [
+        {"value": "", "label": {"de": "Preset", "en": "Preset"}},
+        {"value": "0", "label": {"de": "0 (sicher)", "en": "0 (safe)"}, "set": {"BOX64_DYNAREC_BIGBLOCK": "0"}},
+        {"value": "1", "label": {"de": "1", "en": "1"}, "set": {"BOX64_DYNAREC_BIGBLOCK": "1"}},
+        {"value": "2", "label": {"de": "2", "en": "2"}, "set": {"BOX64_DYNAREC_BIGBLOCK": "2"}},
+        {"value": "3", "label": {"de": "3 (schnell)", "en": "3 (fast)"}, "set": {"BOX64_DYNAREC_BIGBLOCK": "3"}}
+      ]
+    },
+    {
+      "id": "box64_strongmem", "group": "compatibility", "type": "choice", "arch": "x86_64",
+      "title": {"de": "Box64 Speicherordnung (STRONGMEM)", "en": "Box64 memory ordering (STRONGMEM)"},
+      "help": {"de": "Nur x86_64-Container. Höher = stabiler bei Multithread-Spielen (zufällige Abstürze, Hänger), aber langsamer.", "en": "x86_64 containers only. Higher = more stable for multithreaded games (random crashes, hangs), but slower."},
+      "options": [
+        {"value": "", "label": {"de": "Preset", "en": "Preset"}},
+        {"value": "0", "label": {"de": "0 (schnell)", "en": "0 (fast)"}, "set": {"BOX64_DYNAREC_STRONGMEM": "0"}},
+        {"value": "1", "label": {"de": "1", "en": "1"}, "set": {"BOX64_DYNAREC_STRONGMEM": "1"}},
+        {"value": "2", "label": {"de": "2", "en": "2"}, "set": {"BOX64_DYNAREC_STRONGMEM": "2"}},
+        {"value": "3", "label": {"de": "3 (sicher)", "en": "3 (safe)"}, "set": {"BOX64_DYNAREC_STRONGMEM": "3"}}
+      ]
+    },
+    {
+      "id": "box64_safeflags", "group": "compatibility", "type": "choice", "arch": "x86_64",
+      "title": {"de": "Box64 SAFEFLAGS", "en": "Box64 SAFEFLAGS"},
+      "help": {"de": "Nur x86_64-Container. Genauere CPU-Flags. Bei Abstürzen direkt nach dem Start auf 2 stellen.", "en": "x86_64 containers only. More accurate CPU flags. Set to 2 if a game crashes right after start."},
+      "options": [
+        {"value": "", "label": {"de": "Preset", "en": "Preset"}},
+        {"value": "0", "label": {"de": "0 (schnell)", "en": "0 (fast)"}, "set": {"BOX64_DYNAREC_SAFEFLAGS": "0"}},
+        {"value": "1", "label": {"de": "1", "en": "1"}, "set": {"BOX64_DYNAREC_SAFEFLAGS": "1"}},
+        {"value": "2", "label": {"de": "2 (sicher)", "en": "2 (safe)"}, "set": {"BOX64_DYNAREC_SAFEFLAGS": "2"}}
+      ]
+    },
+    {
+      "id": "fex_tso", "group": "compatibility", "type": "choice", "arch": "arm64ec",
+      "title": {"de": "FEX Speicherordnung (TSO)", "en": "FEX memory ordering (TSO)"},
+      "help": {"de": "Nur Arm64EC-Container. 'Aus' ist deutlich schneller, kann aber Multithread-Spiele zum Absturz bringen.", "en": "Arm64EC containers only. 'Off' is much faster but can crash multithreaded games."},
+      "options": [
+        {"value": "", "label": {"de": "Preset", "en": "Preset"}},
+        {"value": "1", "label": {"de": "An (sicher)", "en": "On (safe)"}, "set": {"FEX_TSOENABLED": "1"}},
+        {"value": "0", "label": {"de": "Aus (schnell)", "en": "Off (fast)"}, "set": {"FEX_TSOENABLED": "0"}}
+      ]
+    },
+    {
+      "id": "fex_x87", "group": "performance", "type": "toggle", "arch": "arm64ec",
+      "title": {"de": "FEX x87 reduzierte Genauigkeit", "en": "FEX x87 reduced precision"},
+      "help": {"de": "Nur Arm64EC. Schnellere Gleitkomma-Rechnung für ältere 32-Bit-Spiele. Selten Physik-/Positionsfehler.", "en": "Arm64EC only. Faster floating point for older 32-bit games. Rarely causes physics/position errors."},
+      "on": {"set": {"FEX_X87REDUCEDPRECISION": "1"}}
+    },
+    {
+      "id": "large_address", "group": "compatibility", "type": "toggle",
+      "title": {"de": "32-Bit: mehr Speicher (Large Address Aware)", "en": "32-bit: more memory (large address aware)"},
+      "help": {"de": "Erlaubt 32-Bit-Spielen bis zu 4 GB statt 2 GB RAM. Hilft bei Abstürzen in großen/gemoddeten älteren Spielen (Proton/Wine).", "en": "Lets 32-bit games use up to 4 GB instead of 2 GB. Helps with crashes in big or modded older games (Proton/Wine)."},
+      "on": {"set": {"WINE_LARGE_ADDRESS_AWARE": "1"}}
+    },
+    {
+      "id": "vram", "group": "compatibility", "type": "choice",
+      "title": {"de": "Gemeldeter Grafikspeicher (DXVK)", "en": "Reported video memory (DXVK)"},
+      "help": {"de": "Manche Spiele starten nicht oder wählen niedrige Details, weil sie zu wenig VRAM sehen. Ändert nur die Meldung, nicht den echten Speicher.", "en": "Some games refuse to start or pick low details because they see too little VRAM. Only changes what is reported."},
+      "options": [
+        {"value": "", "label": {"de": "Standard", "en": "Default"}},
+        {"value": "2048", "label": {"de": "2 GB", "en": "2 GB"}, "dxvkconf": {"dxgi.maxDeviceMemory": "2048"}},
+        {"value": "4096", "label": {"de": "4 GB", "en": "4 GB"}, "dxvkconf": {"dxgi.maxDeviceMemory": "4096"}},
+        {"value": "6144", "label": {"de": "6 GB", "en": "6 GB"}, "dxvkconf": {"dxgi.maxDeviceMemory": "6144"}}
+      ]
+    },
+    {
+      "id": "d3d9_float", "group": "compatibility", "type": "choice",
+      "title": {"de": "D3D9 Gleitkomma-Emulation", "en": "D3D9 float emulation"},
+      "help": {"de": "Für D3D9-Spiele mit schwarzen Flächen oder falschen Farben 'Strict' probieren. 'Aus' ist am schnellsten.", "en": "Try 'Strict' for D3D9 games with black areas or wrong colours. 'Off' is fastest."},
+      "options": [
+        {"value": "", "label": {"de": "Automatisch", "en": "Automatic"}},
+        {"value": "Strict", "label": {"de": "Strict", "en": "Strict"}, "dxvkconf": {"d3d9.floatEmulation": "Strict"}},
+        {"value": "True", "label": {"de": "An", "en": "On"}, "dxvkconf": {"d3d9.floatEmulation": "True"}},
+        {"value": "False", "label": {"de": "Aus", "en": "Off"}, "dxvkconf": {"d3d9.floatEmulation": "False"}}
+      ]
+    },
+    {
+      "id": "vkd3d_single_queue", "group": "compatibility", "type": "toggle",
+      "title": {"de": "VKD3D: eine Warteschlange", "en": "VKD3D: single queue"},
+      "help": {"de": "D3D12-Spiele: nutzt nur eine GPU-Warteschlange. Hilft bei Hängern oder Abstürzen mit manchen Turnip-Versionen.", "en": "D3D12 games: uses only one GPU queue. Helps with hangs or crashes on some Turnip versions."},
+      "on": {"list": {"VKD3D_CONFIG": "single_queue"}}
+    },
+    {
+      "id": "vkd3d_no_hvv", "group": "compatibility", "type": "toggle",
+      "title": {"de": "VKD3D: kein Upload-HVV", "en": "VKD3D: no upload HVV"},
+      "help": {"de": "D3D12-Spiele: vermeidet einen speziellen Speichertyp. Kann Abstürze wegen Speichermangel verhindern.", "en": "D3D12 games: avoids a special memory type. Can prevent out-of-memory crashes."},
+      "on": {"list": {"VKD3D_CONFIG": "no_upload_hvv"}}
+    },
+    {
+      "id": "vkd3d_sm", "group": "compatibility", "type": "choice",
+      "title": {"de": "VKD3D Shader-Modell", "en": "VKD3D shader model"},
+      "help": {"de": "Welches D3D12-Shader-Modell gemeldet wird. Manche neuen Spiele verlangen 6.6 oder höher, ältere laufen mit 6.0 stabiler.", "en": "Which D3D12 shader model is reported. Some new games need 6.6+, older ones can be more stable on 6.0."},
+      "options": [
+        {"value": "", "label": {"de": "Container-Einstellung", "en": "Container setting"}},
+        {"value": "6_0", "label": {"de": "6.0", "en": "6.0"}, "set": {"VKD3D_SHADER_MODEL": "6_0"}},
+        {"value": "6_5", "label": {"de": "6.5", "en": "6.5"}, "set": {"VKD3D_SHADER_MODEL": "6_5"}},
+        {"value": "6_6", "label": {"de": "6.6", "en": "6.6"}, "set": {"VKD3D_SHADER_MODEL": "6_6"}},
+        {"value": "6_7", "label": {"de": "6.7", "en": "6.7"}, "set": {"VKD3D_SHADER_MODEL": "6_7"}}
+      ]
+    },
+    {
+      "id": "gl_version", "group": "compatibility", "type": "choice",
+      "title": {"de": "OpenGL-Version vortäuschen", "en": "Spoof OpenGL version"},
+      "help": {"de": "Für OpenGL-Spiele, die mit 'OpenGL-Version zu alt' abbrechen.", "en": "For OpenGL games that quit with 'OpenGL version too old'."},
+      "options": [
+        {"value": "", "label": {"de": "Aus", "en": "Off"}},
+        {"value": "3.3", "label": {"de": "3.3", "en": "3.3"}, "set": {"MESA_GL_VERSION_OVERRIDE": "3.3", "MESA_GLSL_VERSION_OVERRIDE": "330"}},
+        {"value": "4.6", "label": {"de": "4.6", "en": "4.6"}, "set": {"MESA_GL_VERSION_OVERRIDE": "4.6", "MESA_GLSL_VERSION_OVERRIDE": "460"}}
+      ]
+    },
+    {
+      "id": "ext_year", "group": "compatibility", "type": "choice",
+      "title": {"de": "OpenGL-Erweiterungen begrenzen", "en": "Limit OpenGL extensions"},
+      "help": {"de": "Alte OpenGL-Spiele stürzen manchmal ab, weil die Liste der Erweiterungen zu lang ist. Begrenzt sie auf ein Jahr (Tipp aus der Ludashi-Anleitung: 2003).", "en": "Old OpenGL games sometimes crash because the extension list is too long. Limits it to a year (Ludashi tip: 2003)."},
+      "options": [
+        {"value": "", "label": {"de": "Aus", "en": "Off"}},
+        {"value": "2003", "label": {"de": "2003", "en": "2003"}, "set": {"MESA_EXTENSION_MAX_YEAR": "2003"}},
+        {"value": "2006", "label": {"de": "2006", "en": "2006"}, "set": {"MESA_EXTENSION_MAX_YEAR": "2006"}},
+        {"value": "2010", "label": {"de": "2010", "en": "2010"}, "set": {"MESA_EXTENSION_MAX_YEAR": "2010"}}
+      ]
+    },
+    {
+      "id": "glthread", "group": "performance", "type": "choice",
+      "title": {"de": "OpenGL-Threading (glthread)", "en": "OpenGL threading (glthread)"},
+      "help": {"de": "Verlagert OpenGL-Arbeit auf einen eigenen Thread. Meist schneller; bei Grafikfehlern in OpenGL-Spielen ausschalten.", "en": "Moves OpenGL work to its own thread. Usually faster; turn off on glitches in OpenGL games."},
+      "options": [
+        {"value": "", "label": {"de": "Container-Einstellung", "en": "Container setting"}},
+        {"value": "true", "label": {"de": "An", "en": "On"}, "set": {"mesa_glthread": "true"}},
+        {"value": "false", "label": {"de": "Aus", "en": "Off"}, "set": {"mesa_glthread": "false"}}
+      ]
+    },
+    {
+      "id": "audio_latency", "group": "compatibility", "type": "choice",
+      "title": {"de": "Audio-Puffer (PulseAudio)", "en": "Audio buffer (PulseAudio)"},
+      "help": {"de": "Nur mit PulseAudio-Treiber. Größerer Puffer behebt Knacksen, Ton kommt minimal später.", "en": "PulseAudio driver only. A bigger buffer fixes crackling, sound is slightly delayed."},
+      "options": [
+        {"value": "", "label": {"de": "Standard", "en": "Default"}},
+        {"value": "60", "label": {"de": "60 ms", "en": "60 ms"}, "set": {"PULSE_LATENCY_MSEC": "60"}},
+        {"value": "90", "label": {"de": "90 ms", "en": "90 ms"}, "set": {"PULSE_LATENCY_MSEC": "90"}},
+        {"value": "144", "label": {"de": "144 ms", "en": "144 ms"}, "set": {"PULSE_LATENCY_MSEC": "144"}}
+      ]
+    },
+    {
+      "id": "anisotropy", "group": "graphics", "type": "choice",
+      "title": {"de": "Anisotrope Filterung erzwingen", "en": "Force anisotropic filtering"},
+      "help": {"de": "Schärfere Texturen auf schrägen Flächen (Böden, Straßen). Kostet auf dem Adreno 740 kaum Leistung. Nur DXVK (D3D9–11).", "en": "Sharper textures on angled surfaces (floors, roads). Costs little on Adreno 740. DXVK only (D3D9–11)."},
+      "options": [
+        {"value": "", "label": {"de": "Spiel entscheidet", "en": "Game decides"}},
+        {"value": "4", "label": {"de": "4x", "en": "4x"}, "dxvkconf": {"d3d11.samplerAnisotropy": "4", "d3d9.samplerAnisotropy": "4"}},
+        {"value": "8", "label": {"de": "8x", "en": "8x"}, "dxvkconf": {"d3d11.samplerAnisotropy": "8", "d3d9.samplerAnisotropy": "8"}},
+        {"value": "16", "label": {"de": "16x", "en": "16x"}, "dxvkconf": {"d3d11.samplerAnisotropy": "16", "d3d9.samplerAnisotropy": "16"}}
+      ]
+    },
+    {
+      "id": "tu_nolrz", "group": "graphics", "type": "toggle",
+      "title": {"de": "Turnip: LRZ aus", "en": "Turnip: disable LRZ"},
+      "help": {"de": "Schaltet eine Tiefenpuffer-Optimierung ab. Hilft gegen flackernde oder fehlende Objekte, kostet etwas Leistung.", "en": "Disables a depth buffer optimisation. Helps against flickering or missing objects, costs some performance."},
+      "on": {"list": {"TU_DEBUG": "nolrz"}}
+    },
+    {
+      "id": "tu_noubwc", "group": "graphics", "type": "toggle",
+      "title": {"de": "Turnip: UBWC aus", "en": "Turnip: disable UBWC"},
+      "help": {"de": "Schaltet die Bandbreiten-Kompression ab. Hilft gegen bunte Blöcke/Bildmüll, kostet Leistung.", "en": "Disables bandwidth compression. Helps against coloured blocks/garbage, costs performance."},
+      "on": {"list": {"TU_DEBUG": "noubwc"}}
+    },
+    {
+      "id": "dxvk_hud", "group": "debug", "type": "choice",
+      "title": {"de": "DXVK-HUD", "en": "DXVK HUD"},
+      "help": {"de": "Einblendung von DXVK selbst (zusätzlich zum PocketLator-HUD). Zeigt z. B. Shader-Kompilierung, die Ruckler verursacht.", "en": "DXVK's own overlay (in addition to the PocketLator HUD). Shows e.g. shader compilation causing stutter."},
+      "options": [
+        {"value": "", "label": {"de": "Aus", "en": "Off"}},
+        {"value": "fps", "label": {"de": "FPS", "en": "FPS"}, "set": {"DXVK_HUD": "fps"}},
+        {"value": "compiler", "label": {"de": "FPS + Shader-Compiler", "en": "FPS + shader compiler"}, "set": {"DXVK_HUD": "fps,frametimes,compiler"}},
+        {"value": "full", "label": {"de": "Alles", "en": "Everything"}, "set": {"DXVK_HUD": "full"}}
+      ]
+    },
+    {
+      "id": "dxvk_log", "group": "debug", "type": "choice",
+      "title": {"de": "DXVK-Protokoll", "en": "DXVK log level"},
+      "help": {"de": "'none' spart minimal CPU. 'info' hilft bei der Fehlersuche (Logs müssen in den Einstellungen aktiviert sein).", "en": "'none' saves a little CPU. 'info' helps debugging (logs must be enabled in settings)."},
+      "options": [
+        {"value": "", "label": {"de": "Standard", "en": "Default"}},
+        {"value": "none", "label": {"de": "none", "en": "none"}, "set": {"DXVK_LOG_LEVEL": "none", "VKD3D_DEBUG": "none", "VKD3D_SHADER_DEBUG": "none"}},
+        {"value": "info", "label": {"de": "info", "en": "info"}, "set": {"DXVK_LOG_LEVEL": "info", "VKD3D_DEBUG": "warn"}}
+      ]
+    },
+    {
+      "id": "tu_flushall", "group": "debug", "type": "toggle",
+      "title": {"de": "Turnip: alles synchron (flushall)", "en": "Turnip: flush everything"},
+      "help": {"de": "Nur zur Fehlersuche: sehr langsam. Wenn ein Grafikfehler damit verschwindet, liegt es an der Synchronisation.", "en": "Debugging only: very slow. If a glitch disappears with it, it is a synchronisation issue."},
+      "on": {"list": {"TU_DEBUG": "flushall"}}
+    }
+  ]
+}

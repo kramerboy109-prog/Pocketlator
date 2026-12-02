@@ -142,15 +142,14 @@ public class TouchpadView extends View {
         }
 
         private int deltaX() {
-            float dx = (x - lastX) * sensitivity;
-            if (Math.abs(dx) > CURSOR_ACCELERATION_THRESHOLD) dx *= CURSOR_ACCELERATION;
-            return Mathf.roundPoint(dx);
+            // PocketLator: per-game sensitivity, Y ratio, acceleration switch, precision mode.
+            return com.winlator.cmod.pocketlator.CursorTuning.touchDelta(x - lastX, sensitivity, false,
+                    CURSOR_ACCELERATION_THRESHOLD, CURSOR_ACCELERATION);
         }
 
         private int deltaY() {
-            float dy = (y - lastY) * sensitivity;
-            if (Math.abs(dy) > CURSOR_ACCELERATION_THRESHOLD) dy *= CURSOR_ACCELERATION;
-            return Mathf.roundPoint(dy);
+            return com.winlator.cmod.pocketlator.CursorTuning.touchDelta(y - lastY, sensitivity, true,
+                    CURSOR_ACCELERATION_THRESHOLD, CURSOR_ACCELERATION);
         }
 
         private boolean isTap() {
@@ -578,12 +577,11 @@ public class TouchpadView extends View {
                 lastMouseMoveY = ty;
                 break;
             case MotionEvent.ACTION_MOVE: {
-                float dxF = (tx - lastMouseMoveX) * sensitivity;
-                if (Math.abs(dxF) > CURSOR_ACCELERATION_THRESHOLD) dxF *= CURSOR_ACCELERATION;
-                float dyF = (ty - lastMouseMoveY) * sensitivity;
-                if (Math.abs(dyF) > CURSOR_ACCELERATION_THRESHOLD) dyF *= CURSOR_ACCELERATION;
-                int dx = Mathf.roundPoint(dxF);
-                int dy = Mathf.roundPoint(dyF);
+                // PocketLator: see CursorTuning (defaults = upstream behaviour).
+                int dx = com.winlator.cmod.pocketlator.CursorTuning.touchDelta(tx - lastMouseMoveX, sensitivity, false,
+                        CURSOR_ACCELERATION_THRESHOLD, CURSOR_ACCELERATION);
+                int dy = com.winlator.cmod.pocketlator.CursorTuning.touchDelta(ty - lastMouseMoveY, sensitivity, true,
+                        CURSOR_ACCELERATION_THRESHOLD, CURSOR_ACCELERATION);
                 lastMouseMoveX = tx;
                 lastMouseMoveY = ty;
 

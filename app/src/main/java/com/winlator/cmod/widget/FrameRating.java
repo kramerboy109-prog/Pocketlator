@@ -151,6 +151,7 @@ public class FrameRating extends FrameLayout implements Runnable {
     }
 
     public void update() {
+        com.winlator.cmod.pocketlator.PocketFrameMeter.onFrames(1); // PocketLator auto-tuner
         if (!userEnabled) return;
         if (lastTime == 0) lastTime = SystemClock.elapsedRealtime();
         long time = SystemClock.elapsedRealtime();
@@ -182,6 +183,7 @@ public class FrameRating extends FrameLayout implements Runnable {
     }
 
     public void updateNativeFrames(long frames, long elapsedMs) {
+        com.winlator.cmod.pocketlator.PocketFrameMeter.onFrames(frames); // PocketLator auto-tuner
         if (!userEnabled || elapsedMs <= 0) return;
         nativeFrameCount += frames;
         nativeElapsedMs += elapsedMs;

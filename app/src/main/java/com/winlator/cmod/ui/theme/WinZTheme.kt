@@ -199,7 +199,8 @@ internal val WinlatorShapes = Shapes(
 fun WinlatorTheme(content: @Composable () -> Unit) {
     com.winlator.cmod.ui.UiStrings.install(LocalContext.current)
     val theme = WinlatorThemeManager.currentTheme()
-    val colors = winlatorColorScheme(theme)
+    // PocketLator: optional accent colour on top of the selected theme.
+    val colors = com.winlator.cmod.pocketlator.PocketTheme.applyAccent(LocalContext.current, winlatorColorScheme(theme))
     ConfigureComposeHostFocus()
     HideSystemBars(theme)
     ApplyLegacyChrome(colors)

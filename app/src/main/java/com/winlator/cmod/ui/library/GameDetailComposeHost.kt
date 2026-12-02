@@ -152,7 +152,7 @@ private fun GameDetailScreen(title: String, subtitle: String, artworkPath: Strin
     val toggle = { favorite = !favorite; callbacks.onFavorite(favorite) }
     val configured = true
     val executable = shortcut?.getExtra("steamExecutable").orEmpty()
-    androidx.compose.runtime.CompositionLocalProvider(LocalSteamExecutable provides executable, LocalSteamInfoId provides steamId, LocalSteamDetail provides (steamId != null), LocalSteamReady provides configured, LocalSteamMode provides (steamId?.let { com.winlator.cmod.steam.SteamSettings.mode(context, it) } ?: "RealSteam")) {
+    androidx.compose.runtime.CompositionLocalProvider(com.winlator.cmod.pocketlator.ui.LocalPocketShortcut provides shortcut /* PocketLator */, LocalSteamExecutable provides executable, LocalSteamInfoId provides steamId, LocalSteamDetail provides (steamId != null), LocalSteamReady provides configured, LocalSteamMode provides (steamId?.let { com.winlator.cmod.steam.SteamSettings.mode(context, it) } ?: "RealSteam")) {
     if (landscape) LandscapeDetail(title, subtitle, artwork, favorite, stats, callbacks, toggle)
     else PortraitDetail(title, subtitle, artwork, favorite, stats, callbacks, toggle)
     }
@@ -207,6 +207,7 @@ private fun LandscapeDetail(title: String, subtitle: String, artwork: Bitmap?, f
                         LandscapeAction(Icons.Outlined.Home, stringResource(R.string.ui_home), Modifier.weight(1f), callbacks::onHome)
                         LandscapeAction(Icons.Outlined.DeleteOutline, if (LocalSteamDetail.current || LocalStoreDetail.current) stringResource(R.string.steam_ui_uninstall) else stringResource(R.string.remove), Modifier.weight(1f), callbacks::onRemove, true)
                     }
+                    com.winlator.cmod.pocketlator.ui.PocketOptimizeButton() // PocketLator
                     } else LocalStoreInstallOptions.current()
                 }
             }
@@ -252,6 +253,7 @@ private fun PortraitDetail(title: String, subtitle: String, artwork: Bitmap?, fa
                     com.winlator.cmod.steam.SteamLibrary.exportShortcut(context, steamId)
                 })
                 DetailAction(Icons.Outlined.Settings, stringResource(R.string.ui_configure), callbacks::onConfigure)
+                com.winlator.cmod.pocketlator.ui.PocketOptimizeButton() // PocketLator
                 DetailAction(Icons.Outlined.Dns, stringResource(R.string.ui_enter_container), callbacks::onArguments)
                 DetailAction(Icons.Outlined.Backup, savesLabel(), callbacks::onSaves)
                 DetailAction(Icons.Outlined.Home, stringResource(R.string.ui_add_to_home), callbacks::onHome)

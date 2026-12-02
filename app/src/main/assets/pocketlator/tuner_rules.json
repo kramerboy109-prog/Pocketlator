@@ -1,0 +1,94 @@
+{
+  "_comment": "PocketLator auto-tuner start rules (stage A). Rules are checked from top to bottom; every matching rule is applied, later ones win. 'when' keys: dx (d3d8,d3d9,d3d10,d3d11,d3d12,ddraw,opengl,vulkan,unknown), engine (unity,unreal4,unreal3,gamemaker,rpgmaker,renpy,godot,source,xna,electron,unknown), arch (x86,x64), dotnet (true/false), container (x86_64, arm64ec). Every listed key must match (a list means: one of). 'set' writes game settings (shortcut extras), 'tweaks' sets tweak ids from tweaks.json, 'dxvk' changes keys inside dxwrapperConfig, 'driver' keys inside graphicsDriverConfig. Your own rules: create /sdcard/PocketLator/tuner_rules.json with the same format; they are applied after these.",
+  "version": 1,
+  "rules": [
+    {
+      "name": "RP6 base",
+      "when": {},
+      "set": {"screenSize": "1280x720"},
+      "note": {"de": "Grundlage für den Retroid Pocket 6: 1280×720 (1,5× auf dem 1080p-Display).", "en": "Retroid Pocket 6 base: 1280×720 (1.5× on the 1080p display)."}
+    },
+    {
+      "name": "D3D12 games",
+      "when": {"dx": ["d3d12"]},
+      "tweaks": {"vkd3d_sm": "6_6"},
+      "note": {"de": "D3D12 erkannt: VKD3D-Proton mit Shader-Modell 6.6.", "en": "D3D12 detected: VKD3D-Proton with shader model 6.6."}
+    },
+    {
+      "name": "Modern DXVK games",
+      "when": {"dx": ["d3d10", "d3d11"]},
+      "tweaks": {"dxvk_latency": "1"},
+      "note": {"de": "D3D10/11 erkannt: DXVK mit geringer Latenz.", "en": "D3D10/11 detected: DXVK with low latency."}
+    },
+    {
+      "name": "Old D3D8/D3D9 games",
+      "when": {"dx": ["d3d8", "d3d9"]},
+      "tweaks": {"anisotropy": "16"},
+      "note": {"de": "D3D8/9 erkannt: Diese Spiele sind auf dem RP6 meist schnell genug – 16× anisotrope Filterung für schärfere Texturen.", "en": "D3D8/9 detected: usually fast enough on the RP6 – 16× anisotropic filtering for sharper textures."}
+    },
+    {
+      "name": "DirectDraw / very old games",
+      "when": {"dx": ["ddraw"]},
+      "set": {"screenSize": "960x540"},
+      "note": {"de": "DirectDraw erkannt: kleine Auflösung (2× Integer-Faktor auf 1080p). Bei Problemen in den Container-Einstellungen den DDraw-Wrapper 'cnc-ddraw' wählen.", "en": "DirectDraw detected: small resolution (exact 2× on 1080p). On problems pick the 'cnc-ddraw' DDraw wrapper in the container settings."}
+    },
+    {
+      "name": "OpenGL games",
+      "when": {"dx": ["opengl"]},
+      "tweaks": {"glthread": "true"},
+      "note": {"de": "OpenGL erkannt: glthread an. Bei Startproblemen 'OpenGL-Version vortäuschen' probieren.", "en": "OpenGL detected: glthread on. Try 'Spoof OpenGL version' on start problems."}
+    },
+    {
+      "name": "Unity",
+      "when": {"engine": ["unity"]},
+      "note": {"de": "Unity erkannt. Unity-Spiele profitieren von schnellen CPU-Kernen; der Auto-Tuner testet die Emulator-Presets.", "en": "Unity detected. Unity games benefit from fast CPU cores; the auto-tuner tests emulator presets."}
+    },
+    {
+      "name": "Unity on Box64",
+      "when": {"engine": ["unity"], "container": ["x86_64"]},
+      "set": {"box64Preset": "INTERMEDIATE"},
+      "note": {"de": "Unity auf Box64: Preset 'Intermediate' als Start.", "en": "Unity on Box64: 'Intermediate' preset as start."}
+    },
+    {
+      "name": "Unreal Engine 4/5",
+      "when": {"engine": ["unreal4"]},
+      "tweaks": {"d3d11_relaxed": "1", "dxvk_threads": "3"},
+      "note": {"de": "Unreal Engine 4/5 erkannt: lockere D3D11-Barrieren und 3 Shader-Threads (weniger Ruckler). Bei flackernden Schatten Barrieren wieder ausschalten.", "en": "Unreal Engine 4/5 detected: relaxed D3D11 barriers and 3 shader threads (less stutter). Turn barriers off again if shadows flicker."}
+    },
+    {
+      "name": "Unreal Engine 3",
+      "when": {"engine": ["unreal3"]},
+      "tweaks": {"large_address": "1"},
+      "note": {"de": "Unreal Engine 3 erkannt: Large-Address-Aware gegen Speicherabstürze.", "en": "Unreal Engine 3 detected: large address aware against memory crashes."}
+    },
+    {
+      "name": "32-bit games",
+      "when": {"arch": ["x86"]},
+      "tweaks": {"large_address": "1"},
+      "note": {"de": "32-Bit-Spiel: bis zu 4 GB Speicher erlauben.", "en": "32-bit game: allow up to 4 GB of memory."}
+    },
+    {
+      "name": "32-bit on FEX",
+      "when": {"arch": ["x86"], "container": ["arm64ec"]},
+      "tweaks": {"fex_x87": "1"},
+      "note": {"de": "32-Bit auf Arm64EC: schnellere x87-Mathematik.", "en": "32-bit on Arm64EC: faster x87 maths."}
+    },
+    {
+      "name": ".NET / XNA",
+      "when": {"dotnet": true},
+      "note": {"de": ".NET-Spiel erkannt: Falls es nicht startet, im Startmenü → System Tools 'Wine Mono' installieren.", "en": ".NET game detected: if it does not start, install 'Wine Mono' from Start menu → System Tools."}
+    },
+    {
+      "name": "GameMaker",
+      "when": {"engine": ["gamemaker"]},
+      "set": {"screenSize": "1920x1080"},
+      "note": {"de": "GameMaker erkannt: leichtgewichtig, native 1080p.", "en": "GameMaker detected: lightweight, native 1080p."}
+    },
+    {
+      "name": "Visual novels / RPG Maker",
+      "when": {"engine": ["renpy", "rpgmaker"]},
+      "set": {"screenSize": "1920x1080", "nativeFpsLimit": "60"},
+      "note": {"de": "Visual Novel / RPG Maker: 1080p, 60-FPS-Limit spart Akku.", "en": "Visual novel / RPG Maker: 1080p, 60 FPS limit saves battery."}
+    }
+  ]
+}

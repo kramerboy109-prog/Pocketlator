@@ -416,11 +416,13 @@ public class WinlatorHUD extends View {
     }
 
     public void onFrame() {
+        com.winlator.cmod.pocketlator.PocketFrameMeter.onFrames(1); // PocketLator auto-tuner
         if (!rendererActive && !userEnabled) return;
         frameAccum.incrementAndGet();
     }
 
     public void onNativeFrames(long count) {
+        com.winlator.cmod.pocketlator.PocketFrameMeter.onFrames(count); // PocketLator auto-tuner
         if (userEnabled && count > 0) frameAccum.addAndGet((int) Math.min(count, Integer.MAX_VALUE));
     }
 
