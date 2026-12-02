@@ -60,7 +60,7 @@ object AboutComposeDialog {
                     // PocketLator: own name, upstream credits below stay unchanged.
                     Text(com.winlator.cmod.pocketlator.PocketLator.APP_NAME, style = MaterialTheme.typography.headlineSmall,
                         textAlign = TextAlign.Center)
-                    Text(uiStr(R.string.pocketlator_based_on, com.winlator.cmod.pocketlator.PocketLator.BASED_ON),
+                    Text(uiStr(R.string.pl_based_on, com.winlator.cmod.pocketlator.PocketLator.BASED_ON),
                         style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(uiStr(R.string.version) + " " + info.versionName.orEmpty(),
