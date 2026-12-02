@@ -62,8 +62,8 @@ fun ProfilesTab(activity: PocketGameActivity, initial: Shortcut) {
 
     InfoCard(stringResource(R.string.pl_profiles_info))
     ActionRow(stringResource(R.string.pl_profile_save_current), stringResource(R.string.pl_profile_save_current_help)) {
-        nameDialog = context.getString(R.string.pl_profile_default_name, profiles.size + 1) to { name ->
-            ProfileStore.save(context, sc, name, PocketShortcuts.profileOf(sc)); rev++
+        nameDialog = context.getString(R.string.pl_profile_default_name, profiles.size + 1) to { name: String ->
+            ProfileStore.save(context, sc, name, PocketShortcuts.profileOf(sc)); rev += 1
         }
     }
     ActionRow(stringResource(R.string.pl_profile_import), stringResource(R.string.pl_profile_import_help)) {
@@ -104,10 +104,10 @@ fun ProfilesTab(activity: PocketGameActivity, initial: Shortcut) {
                     }
                     ActionRow(stringResource(R.string.pl_profile_compare_other)) { compareFirst = p; actionsFor = null }
                     ActionRow(stringResource(R.string.pl_profile_duplicate)) {
-                        nameDialog = (p.name + " (2)") to { n -> ProfileStore.duplicate(context, sc, p, n); rev++ }; actionsFor = null
+                        nameDialog = (p.name + " (2)") to { n: String -> ProfileStore.duplicate(context, sc, p, n); rev += 1 }; actionsFor = null
                     }
                     ActionRow(stringResource(R.string.pl_profile_rename)) {
-                        nameDialog = p.name to { n -> ProfileStore.rename(context, sc, p, n); rev++ }; actionsFor = null
+                        nameDialog = p.name to { n: String -> ProfileStore.rename(context, sc, p, n); rev += 1 }; actionsFor = null
                     }
                     ActionRow(stringResource(R.string.pl_profile_export), stringResource(R.string.pl_profile_export_help)) {
                         exportProfile = p; actionsFor = null
