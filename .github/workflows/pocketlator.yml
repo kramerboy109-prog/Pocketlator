@@ -5,12 +5,17 @@ name: PocketLator APK
 
 on:
   workflow_dispatch:
+    inputs:
+      release:
+        description: 'Release tag to publish the APK as (e.g. v0.2.0). Empty = build only.'
+        required: false
+        default: ''
   push:
     paths-ignore:
       - '**.md'
 
 permissions:
-  contents: read
+  contents: write  # only used to publish a release when requested
 
 # No concurrency cancelling: push events sometimes arrive late and out of order,
 # which would cancel the build of the newest commit.
@@ -124,3 +129,21 @@ jobs:
           if-no-files-found: error
           retention-days: 30
           compression-level: 0
+
+      - name: Publish GitHub release (on request)
+        if: github.event_name == 'workflow_dispatch' && inputs.release != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release }}
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9A-Za-z._-]+$ ]]
+          cp "PocketLator-${GITHUB_RUN_NUMBER}.apk" "PocketLator-${TAG}.apk"
+          {
+            echo "PocketLator ${TAG} for the Retroid Pocket 6 (build #${GITHUB_RUN_NUMBER}, commit ${GITHUB_SHA:0:7})."
+            echo
+            echo "Install: download the APK below on the device and open it. Installs next to Winlator Ludashi."
+            echo "Changes: see CHANGELOG.md. Test steps: docs/TESTANLEITUNG.md."
+          } > notes.md
+          gh release create "$TAG" "PocketLator-${TAG}.apk" --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --title "PocketLator ${TAG}" --notes-file notes.md --prerelease
