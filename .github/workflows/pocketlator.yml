@@ -12,9 +12,8 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: pocketlator-apk-${{ github.ref }}
-  cancel-in-progress: true
+# No concurrency cancelling: push events sometimes arrive late and out of order,
+# which would cancel the build of the newest commit.
 
 jobs:
   apk:
