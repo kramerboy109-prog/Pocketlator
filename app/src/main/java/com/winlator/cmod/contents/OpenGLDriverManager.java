@@ -105,7 +105,7 @@ public final class OpenGLDriverManager {
                         || !(name.equals("meta.json") || name.equals("libGL.so.1") || name.matches("libgallium[^/\\\\]*\\.so")))
                     throw new IOException("Unexpected Freedreno package entry: " + name);
                 File dst = LocalDriverArchive.resolveEntry(stage, name);
-                try (OutputStream out = new FileOutputStream(dst)) {
+                try (OutputStream out = com.winlator.cmod.pocketlator.PackagePathPatcher.wrap(new FileOutputStream(dst))) { // PocketLator
                     int n; while ((n = zip.read(buf)) != -1) {
                         if ((total += n) > 256L * 1024 * 1024) throw new IOException("Driver too large");
                         out.write(buf, 0, n);

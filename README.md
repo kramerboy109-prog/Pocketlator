@@ -1,3 +1,9 @@
+> **PocketLator** – persönlicher Fork von Winlator Ludashi für den Retroid Pocket 6.
+> Installierbar parallel zu Ludashi (`io.pocketlator.rp`). Siehe [ROADMAP.md](ROADMAP.md),
+> [CHANGELOG.md](CHANGELOG.md), [docs/ARCHITEKTUR.md](docs/ARCHITEKTUR.md) und
+> [docs/TESTANLEITUNG.md](docs/TESTANLEITUNG.md). APKs: *Actions → PocketLator APK → Artifacts*.
+> Alle Credits und Lizenzen der Upstream-Projekte unten bleiben gültig.
+
 
 
 <p align="center">

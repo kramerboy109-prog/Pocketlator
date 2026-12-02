@@ -172,6 +172,7 @@ private fun SettingsScreen(model: SettingsModel, callbacks: SettingsCallbacks) {
     var openedUpdater by remember { mutableStateOf(false) }
     LaunchedEffect(activity) {
         val host = activity ?: return@LaunchedEffect
+        if (!com.winlator.cmod.pocketlator.PocketLator.UPSTREAM_UPDATES_ENABLED) return@LaunchedEffect // PocketLator
         if (ActionsUpdateService.state.value.active) return@LaunchedEffect
         val development = PreferenceManager.getDefaultSharedPreferences(host)
             .getBoolean("app_update_development", false)
@@ -375,7 +376,7 @@ private fun SettingsScreen(model: SettingsModel, callbacks: SettingsCallbacks) {
             }
 
             item("about-title") { SectionTitle(uiStr(R.string.ui_about)) }
-            item("app-updates") {
+            if (com.winlator.cmod.pocketlator.PocketLator.UPSTREAM_UPDATES_ENABLED) item("app-updates") { // PocketLator
                 NavigationRow(Icons.Outlined.Refresh, uiStr(R.string.ui_app_updates), uiStr(R.string.ui_check_for_upstream_updates)) {
                     openedUpdater = true
                     updateNotice = null

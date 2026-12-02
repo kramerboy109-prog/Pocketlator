@@ -10,6 +10,7 @@ public final class WinlatorApplication extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
+        com.winlator.cmod.pocketlator.PackagePathPatcher.init(this); // PocketLator: must run before any extraction
         UiStrings.install(this);
         com.winlator.cmod.inputcontrols.ExternalController.initializeBlockedDevices(this);
         locales = getResources().getConfiguration().getLocales();

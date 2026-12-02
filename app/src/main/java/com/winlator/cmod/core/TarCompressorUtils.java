@@ -5,6 +5,8 @@ import android.content.res.AssetFileDescriptor;
 import android.net.Uri;
 import android.util.Log;
 
+import com.winlator.cmod.pocketlator.PackagePathPatcher;
+
 import com.winlator.cmod.contents.D7VKManager;
 
 import org.apache.commons.compress.archivers.ArchiveInputStream;
@@ -246,10 +248,10 @@ public abstract class TarCompressorUtils {
                 }
                 else {
                     if (entry.isSymbolicLink()) {
-                        FileUtils.symlink(entry.getLinkName(), file.getAbsolutePath());
+                        FileUtils.symlink(PackagePathPatcher.patchLinkTarget(entry.getLinkName()), file.getAbsolutePath()); // PocketLator
                     }
                     else {
-                        try (BufferedOutputStream outStream = new BufferedOutputStream(new FileOutputStream(file), StreamUtils.BUFFER_SIZE)) {
+                        try (BufferedOutputStream outStream = new BufferedOutputStream(PackagePathPatcher.wrap(new FileOutputStream(file)), StreamUtils.BUFFER_SIZE)) { // PocketLator
                             if (!StreamUtils.copy(tar, outStream)) return false;
                         }
                     }
@@ -342,9 +344,9 @@ public abstract class TarCompressorUtils {
                     if (!file.isDirectory()) file.mkdirs();
                 } else {
                     if (entry.isSymbolicLink()) {
-                        FileUtils.symlink(entry.getLinkName(), file.getAbsolutePath());
+                        FileUtils.symlink(PackagePathPatcher.patchLinkTarget(entry.getLinkName()), file.getAbsolutePath()); // PocketLator
                     } else {
-                        try (BufferedOutputStream outStream = new BufferedOutputStream(new FileOutputStream(file), StreamUtils.BUFFER_SIZE)) {
+                        try (BufferedOutputStream outStream = new BufferedOutputStream(PackagePathPatcher.wrap(new FileOutputStream(file)), StreamUtils.BUFFER_SIZE)) { // PocketLator
                             if (!StreamUtils.copy(tar, outStream)) return false;
                         }
                     }

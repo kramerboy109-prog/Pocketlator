@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PocketLator strings (English). German translations live in values-de/pocketlator_strings.xml. -->
+<resources>
+    <string name="pocketlator_based_on">Based on %1$s · see credits below</string>
+</resources>

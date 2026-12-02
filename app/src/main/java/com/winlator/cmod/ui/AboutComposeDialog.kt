@@ -57,8 +57,12 @@ object AboutComposeDialog {
                 Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Image(icon, contentDescription = null, modifier = Modifier.size(68.dp))
-                    Text("Winlator Ludashi", style = MaterialTheme.typography.headlineSmall,
+                    // PocketLator: own name, upstream credits below stay unchanged.
+                    Text(com.winlator.cmod.pocketlator.PocketLator.APP_NAME, style = MaterialTheme.typography.headlineSmall,
                         textAlign = TextAlign.Center)
+                    Text(uiStr(R.string.pocketlator_based_on, com.winlator.cmod.pocketlator.PocketLator.BASED_ON),
+                        style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(uiStr(R.string.version) + " " + info.versionName.orEmpty(),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)

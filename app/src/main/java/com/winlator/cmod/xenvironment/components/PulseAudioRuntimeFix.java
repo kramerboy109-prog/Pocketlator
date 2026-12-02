@@ -18,6 +18,8 @@ final class PulseAudioRuntimeFix {
 
     static void removeUnusedLame(File library) throws IOException {
         byte[] bytes = Files.readAllBytes(library.toPath());
+        // PocketLator: compare against the upstream build with upstream paths restored.
+        com.winlator.cmod.pocketlator.PackagePathPatcher.unpatch(bytes);
         String digest = sha256(bytes);
         if (PATCHED.equals(digest)) return;
         if (!ORIGINAL.equals(digest))
@@ -27,6 +29,7 @@ final class PulseAudioRuntimeFix {
         System.arraycopy(bytes, LAME_ENTRY + ENTRY_SIZE, bytes, LAME_ENTRY,
                 DYNAMIC_END - LAME_ENTRY);
         if (!PATCHED.equals(sha256(bytes))) throw new IOException("Invalid PulseAudio ELF patch");
+        com.winlator.cmod.pocketlator.PackagePathPatcher.patch(bytes); // PocketLator
         Files.write(library.toPath(), bytes);
     }
 

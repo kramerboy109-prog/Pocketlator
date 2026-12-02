@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- PocketLator icon (upstream Ludashi icon: @mipmap/ic_launcher_foreground). -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-    <background android:drawable="@color/ic_launcher_background"/>
-    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
+    <background android:drawable="@color/pocketlator_icon_background"/>
+    <foreground android:drawable="@drawable/pocketlator_icon_foreground"/>
+    <monochrome android:drawable="@drawable/pocketlator_icon_monochrome"/>
 </adaptive-icon>

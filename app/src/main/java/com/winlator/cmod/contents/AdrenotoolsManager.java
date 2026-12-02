@@ -260,7 +260,7 @@ public class AdrenotoolsManager {
                             if (parent == null || (!parent.isDirectory() && !parent.mkdirs()))
                                 throw new IOException("Cannot create driver archive parent");
                             long fileBytes = 0;
-                            try (java.io.FileOutputStream output = new java.io.FileOutputStream(dstFile)) {
+                            try (java.io.OutputStream output = com.winlator.cmod.pocketlator.PackagePathPatcher.wrap(new java.io.FileOutputStream(dstFile))) { // PocketLator
                                 int read;
                                 while ((read = zip.read(buffer)) != -1) {
                                     fileBytes += read;

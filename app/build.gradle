@@ -202,6 +202,12 @@ tasks.register("preparePulseAudioCpp", Copy) {
 }
 preBuild.dependsOn(tasks.named("preparePulseAudioCpp"))
 
+// PocketLator: bundled binaries contain "/data/data/com.winlator.cmod/..." paths. They are
+// rewritten byte for byte while extracting, which only works with a same-length package name.
+def pocketlatorApplicationId = "io.pocketlator.rp"
+if (pocketlatorApplicationId.length() != "com.winlator.cmod".length())
+    throw new GradleException("PocketLator applicationId must have exactly 17 characters")
+
 android {
     sourceSets.main.assets.srcDir(pulseAudioAssets)
     sourceSets.main.jniLibs.srcDir(layout.buildDirectory.dir("generated/component-tools"))
@@ -216,13 +222,17 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.winlator.cmod"
+        // PocketLator: own application ID so it installs next to Winlator Ludashi.
+        // Must have the same length as "com.winlator.cmod" (see PackagePathPatcher).
+        applicationId pocketlatorApplicationId
         minSdkVersion 28
         // We’re preserving Winlator’s request to keep targetSdkVersion at 28
         targetSdkVersion 28
 
-        versionCode 67
-        versionName "5.0"
+        // PocketLator: every CI build gets a higher versionCode so it installs as an update.
+        def pocketlatorRun = (System.getenv("GITHUB_RUN_NUMBER") ?: "0") as int
+        versionCode 1000 + pocketlatorRun
+        versionName "0.1.0" + (pocketlatorRun > 0 ? "-build" + pocketlatorRun : "-local") + " (Ludashi 5.0)"
 
         // Signed provenance for the Actions updater; local builds have no CI identity.
         def ciBranch = System.getenv("GITHUB_REF_NAME") ?: ""
@@ -260,6 +270,15 @@ android {
     }
 
     signingConfigs {
+        // PocketLator: stable signing key, so new builds install over old ones without data loss.
+        // Uses the secrets POCKETLATOR_KEYSTORE_* when set, otherwise the key in the repository.
+        pocketlator {
+            storeFile file(System.getenv("POCKETLATOR_KEYSTORE_PATH") ?: "pocketlator.keystore")
+            storeType "PKCS12"
+            storePassword System.getenv("POCKETLATOR_KEYSTORE_PASSWORD") ?: "pocketlator"
+            keyAlias System.getenv("POCKETLATOR_KEY_ALIAS") ?: "pocketlator"
+            keyPassword System.getenv("POCKETLATOR_KEYSTORE_PASSWORD") ?: "pocketlator"
+        }
         upstream {
             storeFile file(System.getenv("LUDASHI_KEYSTORE_PATH") ?: "missing-upstream-signing.p12")
             storeType "PKCS12"
@@ -273,10 +292,11 @@ android {
     buildTypes {
         debug {
             minifyEnabled false
+            signingConfig signingConfigs.pocketlator
         }
         release {
             minifyEnabled false
-            signingConfig signingConfigs.upstream
+            signingConfig signingConfigs.pocketlator // PocketLator (upstream: signingConfigs.upstream)
             crunchPngs false
         }
     }
