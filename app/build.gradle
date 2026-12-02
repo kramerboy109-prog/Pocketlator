@@ -232,7 +232,7 @@ android {
         // PocketLator: every CI build gets a higher versionCode so it installs as an update.
         def pocketlatorRun = (System.getenv("GITHUB_RUN_NUMBER") ?: "0") as int
         versionCode 1000 + pocketlatorRun
-        versionName "0.1.0" + (pocketlatorRun > 0 ? "-build" + pocketlatorRun : "-local") + " (Ludashi 5.0)"
+        versionName "0.2.0" + (pocketlatorRun > 0 ? "-build" + pocketlatorRun : "-local") + " (Ludashi 5.0)"
 
         // Signed provenance for the Actions updater; local builds have no CI identity.
         def ciBranch = System.getenv("GITHUB_REF_NAME") ?: ""
