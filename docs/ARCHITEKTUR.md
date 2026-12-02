@@ -46,6 +46,25 @@ kaputtmachen. Lösung: Application-ID mit **gleicher Länge** (17 Zeichen) und
 ersetzt. Dateigrößen und ELF-Offsets bleiben gleich. Später heruntergeladene Komponenten (.wcp,
 Treiber-ZIPs) laufen durch denselben Code.
 
+## PocketLator-Module (`app/src/main/java/com/winlator/cmod/pocketlator/`)
+
+| Datei | Aufgabe |
+|---|---|
+| `PocketSession.java` | Einziger Andockpunkt in `XServerDisplayActivity`/`MainActivity`: Sitzungsstart, Env-Hook, Tasten/Joystick, Absturz-Erkennung, Tuner-Fortsetzung |
+| `CursorTuning.java` | Cursor-Empfindlichkeit, Y-Verhältnis, Beschleunigung, Deadzone, Präzisionsmodus (genutzt von `TouchpadView`, `InputControlsView`) |
+| `PocketOverlay.kt` | Schnellmenü im Spiel + Info-Leiste + Tuner-Messung/Bewertung |
+| `TweakEngine.java` + `assets/pocketlator/tweaks.json` | Tweak-Katalog, wird als letzter Schritt auf die Env-Variablen angewendet |
+| `PocketShortcuts.java`, `ProfileStore.kt` | Profile, Snapshot/Reset/Vergleich |
+| `tuner/ExeAnalyzer.kt`, `tuner/TunerRules.kt` + `assets/pocketlator/tuner_rules.json` | Stufe A: PE-Analyse und Startregeln |
+| `tuner/TunerManager.kt` | Stufe B: Sitzungen, Stufen, Bewertung, Verlauf (`files/pocketlator/tuner/`) |
+| `PocketFrameMeter.java`, `DeviceSensors.kt` | Messung (Frames aus dem HUD), Temperatur, Watt, Takt |
+| `CrashReporter.java` + `assets/pocketlator/crash_hints.json` | Fehlerberichte |
+| `DevicePreset.kt` | RP6-Preset |
+| `PocketBackup.kt`, `PocketTheme.kt`, `EnvSuggestions.kt` | Backup, Akzentfarbe, Variablen-Vorschläge |
+| `ui/*` | Bildschirme: Einstellungen, Optimieren (Spiel), Fehlerbericht, Anleitung (`assets/pocketlator/guide.json`) |
+
+Texte: `tools/pocketlator/strings.py` erzeugt `res/values*/pocketlator_strings.xml` (DE/EN).
+
 ## Upstream-Updates holen
 ```bash
 git fetch upstream
